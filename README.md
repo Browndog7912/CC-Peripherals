@@ -1,6 +1,6 @@
 # CC Peripherals (Fabric 1.20.4)
 
-Adds nine peripheral blocks for CC: Tweaked, pocket computer upgrades for two of them, and a creative tab ("CC Peripherals") holding the blocks.
+Adds nine peripheral blocks for CC: Tweaked, a tablet computer, pocket computer upgrades for two of the peripherals, and a creative tab ("CC Peripherals") holding them.
 
 Requires: Minecraft 1.20.4, Fabric Loader 0.15+, Fabric API, CC: Tweaked 1.110.2 (1.20.4 Fabric).
 
@@ -145,8 +145,24 @@ A plain decorative block with no behaviour, for building computer rooms. Craft 2
 Another plain decorative block with no behaviour. It looks like metal but has stone sounds. Craft 4 from 4 iron
 ingots and 5 stone in a checkerboard.
 
+## Tablet
+A handheld computer that works like an advanced pocket computer (colour and mouse support, the `pocket` API,
+the same upgrades) with a **51x20** screen instead of 26x20. That is as wide as a desktop computer, so programs
+written for one fit. Right-click to use it. Holding it shows the screen in your hand, and using it from the off
+hand lets you type without opening the full screen. It can be dyed.
+
+Craft it from 5 gold ingots, a golden apple and 3 glass panes:
+
+| | | |
+|---|---|---|
+| gold | golden apple | gold |
+| glass pane | glass pane | glass pane |
+| gold | gold | gold |
+
+The screen size is set by `SCREEN_WIDTH` and `SCREEN_HEIGHT` in `tablet/TabletItem.java`.
+
 ## Pocket computers
-Craft a pocket computer together with a **Chat Box** or **Weather Sensor** item (pocket computer in the grid with
+Craft a pocket computer together with a **Chat Box** or **Weather Sensor** item (pocket computer or tablet in the grid with
 the block directly above it, same as the wireless modem). The peripheral is then on the "back" side:
 ```lua
 local chat = peripheral.find("chat_box")        -- or "weather_sensor"

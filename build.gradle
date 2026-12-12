@@ -22,10 +22,9 @@ dependencies {
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
-    // CC: Tweaked. The API is all we compile against; the full mod is only
-    // added at runtime so `runClient` starts with CC: Tweaked installed.
-    modCompileOnly "cc.tweaked:cc-tweaked-${project.minecraft_version}-fabric-api:${project.cct_version}"
-    modRuntimeOnly "cc.tweaked:cc-tweaked-${project.minecraft_version}-fabric:${project.cct_version}"
+    // CC: Tweaked. We compile against the full mod, not just its API, because the
+    // tablet extends CC's pocket computer classes.
+    modImplementation "cc.tweaked:cc-tweaked-${project.minecraft_version}-fabric:${project.cct_version}"
 }
 
 processResources {
