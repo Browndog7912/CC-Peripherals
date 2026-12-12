@@ -1,0 +1,45 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "ccperipherals:item/tablet_screen_off",
+    "layer1": "ccperipherals:item/tablet_frame",
+    "layer2": "ccperipherals:item/tablet_light"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "ccperipherals:state": 0.5,
+        "ccperipherals:coloured": 0
+      },
+      "model": "ccperipherals:item/tablet_on"
+    },
+    {
+      "predicate": {
+        "ccperipherals:state": 1.0,
+        "ccperipherals:coloured": 0
+      },
+      "model": "ccperipherals:item/tablet_blinking"
+    },
+    {
+      "predicate": {
+        "ccperipherals:state": 0.0,
+        "ccperipherals:coloured": 1
+      },
+      "model": "ccperipherals:item/tablet_colour"
+    },
+    {
+      "predicate": {
+        "ccperipherals:state": 0.5,
+        "ccperipherals:coloured": 1
+      },
+      "model": "ccperipherals:item/tablet_colour_on"
+    },
+    {
+      "predicate": {
+        "ccperipherals:state": 1.0,
+        "ccperipherals:coloured": 1
+      },
+      "model": "ccperipherals:item/tablet_colour_blinking"
+    }
+  ]
+}

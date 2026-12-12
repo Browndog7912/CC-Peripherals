@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "ccperipherals:item/tablet_screen_on",
+    "layer1": "ccperipherals:item/tablet_frame",
+    "layer2": "ccperipherals:item/tablet_light"
+  }
+}

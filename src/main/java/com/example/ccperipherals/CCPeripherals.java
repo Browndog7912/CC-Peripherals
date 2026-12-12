@@ -29,6 +29,7 @@ import com.example.ccperipherals.peripheral.Locator;
 import com.example.ccperipherals.peripheral.PlayerSensorPeripheral;
 import com.example.ccperipherals.peripheral.WeatherSensorPeripheral;
 import com.example.ccperipherals.pocket.PeripheralPocketUpgrade;
+import com.example.ccperipherals.tablet.TabletItem;
 import dan200.computercraft.api.peripheral.PeripheralLookup;
 import dan200.computercraft.api.pocket.IPocketUpgrade;
 import dan200.computercraft.api.upgrades.UpgradeSerialiser;
@@ -79,6 +80,9 @@ public class CCPeripherals implements ModInitializer {
         for (NfcColor color : NfcColor.values()) NFC_CARDS.put(color, new NfcCardItem(color));
     }
 
+    /** A pocket computer with a bigger screen. */
+    public static final Item TABLET = new TabletItem();
+
     /** Decorative block with no behaviour, for building computer rooms. */
     public static final Block COMPUTER_CASING = new Block(FabricBlockSettings.create()
         .mapColor(MapColor.IRON_GRAY)
@@ -118,6 +122,7 @@ public class CCPeripherals implements ModInitializer {
             entries.add(REDSTONE_PORT);
             entries.add(AIR_CONDITIONER);
             entries.add(THERMOSTAT);
+            entries.add(TABLET);
             NFC_CARDS.values().forEach(entries::add);
             entries.add(COMPUTER_CASING);
             entries.add(COMPUTER_METAL);
@@ -144,6 +149,7 @@ public class CCPeripherals implements ModInitializer {
         registerBlock("thermostat", THERMOSTAT);
         Registry.register(Registries.SOUND_EVENT, AIR_CONDITIONER_FAN.getId(), AIR_CONDITIONER_FAN);
         NFC_CARDS.forEach((color, item) -> Registry.register(Registries.ITEM, id("nfc_card_" + color.id()), item));
+        Registry.register(Registries.ITEM, id("tablet"), TABLET);
         registerBlock("computer_casing", COMPUTER_CASING);
         registerBlock("computer_metal", COMPUTER_METAL);
 
@@ -197,8 +203,8 @@ public class CCPeripherals implements ModInitializer {
     }
 
     /**
-     * Pocket computer upgrades. Craft a pocket computer with the Chat Box or Weather Sensor item to
-     * get an upgraded pocket computer; the peripheral then appears on its "back" side.
+     * Pocket computer upgrades. Craft a pocket computer or tablet with the Chat Box or Weather Sensor
+     * item to get an upgraded one; the peripheral then appears on its "back" side.
      * The upgrades themselves are defined in data/ccperipherals/computercraft/pocket_upgrades/.
      */
     private static void registerPocketUpgrades() {

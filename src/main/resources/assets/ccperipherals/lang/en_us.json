@@ -21,5 +21,7 @@
   "block.ccperipherals.redstone_port": "Redstone Port",
   "block.ccperipherals.air_conditioner": "Air Conditioner",
   "subtitles.ccperipherals.air_conditioner.fan": "Air Conditioner hums",
-  "block.ccperipherals.thermostat": "Thermostat"
+  "block.ccperipherals.thermostat": "Thermostat",
+  "item.ccperipherals.tablet": "Tablet",
+  "item.ccperipherals.tablet.upgraded": "%s Tablet"
 }

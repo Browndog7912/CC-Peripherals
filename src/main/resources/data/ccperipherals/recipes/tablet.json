@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": ["GAG", "PPP", "GGG"],
+  "key": {
+    "G": { "item": "minecraft:gold_ingot" },
+    "A": { "item": "minecraft:golden_apple" },
+    "P": { "item": "minecraft:glass_pane" }
+  },
+  "result": { "item": "ccperipherals:tablet" }
+}

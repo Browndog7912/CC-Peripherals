@@ -9,5 +9,6 @@ public class CCPeripheralsClient implements ClientModInitializer {
     public void onInitializeClient() {
         BlockEntityRendererFactories.register(CCPeripherals.AIR_CONDITIONER_ENTITY, AirConditionerRenderer::new);
         BlockEntityRendererFactories.register(CCPeripherals.THERMOSTAT_ENTITY, ThermostatRenderer::new);
+        TabletClient.register();
     }
 }
