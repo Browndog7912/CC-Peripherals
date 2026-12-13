@@ -22,6 +22,8 @@
   "block.ccperipherals.air_conditioner": "Air Conditioner",
   "subtitles.ccperipherals.air_conditioner.fan": "Air Conditioner hums",
   "block.ccperipherals.thermostat": "Thermostat",
+  "block.ccperipherals.computer_switch": "Computer Switch",
+  "block.ccperipherals.computer_slider": "Computer Slider",
   "item.ccperipherals.tablet": "Tablet",
   "item.ccperipherals.tablet.upgraded": "%s Tablet"
 }

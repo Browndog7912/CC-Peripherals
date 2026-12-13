@@ -10,6 +10,10 @@ import com.example.ccperipherals.block.ComputerButtonBlock;
 import com.example.ccperipherals.block.ComputerButtonBlockEntity;
 import com.example.ccperipherals.block.ComputerLightBlock;
 import com.example.ccperipherals.block.ComputerLightBlockEntity;
+import com.example.ccperipherals.block.ComputerSliderBlock;
+import com.example.ccperipherals.block.ComputerSliderBlockEntity;
+import com.example.ccperipherals.block.ComputerSwitchBlock;
+import com.example.ccperipherals.block.ComputerSwitchBlockEntity;
 import com.example.ccperipherals.block.NfcReaderBlock;
 import com.example.ccperipherals.block.NfcReaderBlockEntity;
 import com.example.ccperipherals.block.NfcScannerBlock;
@@ -24,6 +28,7 @@ import com.example.ccperipherals.block.WeatherSensorBlock;
 import com.example.ccperipherals.block.WeatherSensorBlockEntity;
 import com.example.ccperipherals.nfc.NfcCardItem;
 import com.example.ccperipherals.nfc.NfcColor;
+import com.example.ccperipherals.network.SliderNetworking;
 import com.example.ccperipherals.peripheral.ChatBoxPeripheral;
 import com.example.ccperipherals.peripheral.Locator;
 import com.example.ccperipherals.peripheral.PlayerSensorPeripheral;
@@ -68,6 +73,8 @@ public class CCPeripherals implements ModInitializer {
     public static final Block COMPUTER_LIGHT = new ComputerLightBlock();
     public static final Block COMPUTER_BUTTON = new ComputerButtonBlock();
     public static final Block REDSTONE_PORT = new RedstonePortBlock();
+    public static final Block COMPUTER_SWITCH = new ComputerSwitchBlock();
+    public static final Block COMPUTER_SLIDER = new ComputerSliderBlock();
     public static final Block AIR_CONDITIONER = new AirConditionerBlock();
     public static final Block THERMOSTAT = new ThermostatBlock();
 
@@ -104,6 +111,8 @@ public class CCPeripherals implements ModInitializer {
     public static BlockEntityType<ComputerLightBlockEntity> COMPUTER_LIGHT_ENTITY;
     public static BlockEntityType<ComputerButtonBlockEntity> COMPUTER_BUTTON_ENTITY;
     public static BlockEntityType<RedstonePortBlockEntity> REDSTONE_PORT_ENTITY;
+    public static BlockEntityType<ComputerSwitchBlockEntity> COMPUTER_SWITCH_ENTITY;
+    public static BlockEntityType<ComputerSliderBlockEntity> COMPUTER_SLIDER_ENTITY;
     public static BlockEntityType<AirConditionerBlockEntity> AIR_CONDITIONER_ENTITY;
     public static BlockEntityType<ThermostatBlockEntity> THERMOSTAT_ENTITY;
 
@@ -119,6 +128,8 @@ public class CCPeripherals implements ModInitializer {
             entries.add(NFC_SCANNER);
             entries.add(COMPUTER_LIGHT);
             entries.add(COMPUTER_BUTTON);
+            entries.add(COMPUTER_SWITCH);
+            entries.add(COMPUTER_SLIDER);
             entries.add(REDSTONE_PORT);
             entries.add(AIR_CONDITIONER);
             entries.add(THERMOSTAT);
@@ -145,6 +156,8 @@ public class CCPeripherals implements ModInitializer {
         registerBlock("computer_light", COMPUTER_LIGHT);
         registerBlock("computer_button", COMPUTER_BUTTON);
         registerBlock("redstone_port", REDSTONE_PORT);
+        registerBlock("computer_switch", COMPUTER_SWITCH);
+        registerBlock("computer_slider", COMPUTER_SLIDER);
         registerBlock("air_conditioner", AIR_CONDITIONER);
         registerBlock("thermostat", THERMOSTAT);
         Registry.register(Registries.SOUND_EVENT, AIR_CONDITIONER_FAN.getId(), AIR_CONDITIONER_FAN);
@@ -177,6 +190,11 @@ public class CCPeripherals implements ModInitializer {
         THERMOSTAT_ENTITY = Registry.register(Registries.BLOCK_ENTITY_TYPE, id("thermostat"),
             FabricBlockEntityTypeBuilder.create(ThermostatBlockEntity::new, THERMOSTAT).build());
 
+        COMPUTER_SWITCH_ENTITY = Registry.register(Registries.BLOCK_ENTITY_TYPE, id("computer_switch"),
+            FabricBlockEntityTypeBuilder.create(ComputerSwitchBlockEntity::new, COMPUTER_SWITCH).build());
+        COMPUTER_SLIDER_ENTITY = Registry.register(Registries.BLOCK_ENTITY_TYPE, id("computer_slider"),
+            FabricBlockEntityTypeBuilder.create(ComputerSliderBlockEntity::new, COMPUTER_SLIDER).build());
+
         // Creative tab
         Registry.register(Registries.ITEM_GROUP, id("main"), CREATIVE_TAB);
 
@@ -192,6 +210,10 @@ public class CCPeripherals implements ModInitializer {
         PeripheralLookup.get().registerForBlockEntity((be, side) -> be.getPeripheral(), REDSTONE_PORT_ENTITY);
         PeripheralLookup.get().registerForBlockEntity((be, side) -> be.getPeripheral(), AIR_CONDITIONER_ENTITY);
         PeripheralLookup.get().registerForBlockEntity((be, side) -> be.getPeripheral(), THERMOSTAT_ENTITY);
+
+        PeripheralLookup.get().registerForBlockEntity((be, side) -> be.getPeripheral(), COMPUTER_SWITCH_ENTITY);
+        PeripheralLookup.get().registerForBlockEntity((be, side) -> be.getPeripheral(), COMPUTER_SLIDER_ENTITY);
+        SliderNetworking.register();
 
         // Player Sensor join/leave events go to every sensor that has a computer attached.
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) ->

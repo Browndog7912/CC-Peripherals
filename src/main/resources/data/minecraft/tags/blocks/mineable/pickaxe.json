@@ -12,6 +12,8 @@
     "ccperipherals:nfc_scanner",
     "ccperipherals:redstone_port",
     "ccperipherals:air_conditioner",
-    "ccperipherals:thermostat"
+    "ccperipherals:thermostat",
+    "ccperipherals:computer_switch",
+    "ccperipherals:computer_slider"
   ]
 }

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "ccperipherals:block/computer_slider"
+    },
+    "facing=east": {
+      "model": "ccperipherals:block/computer_slider",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "ccperipherals:block/computer_slider",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "ccperipherals:block/computer_slider",
+      "y": 270
+    }
+  }
+}
