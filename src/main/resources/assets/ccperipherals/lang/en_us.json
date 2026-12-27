@@ -24,6 +24,12 @@
   "block.ccperipherals.thermostat": "Thermostat",
   "block.ccperipherals.computer_switch": "Computer Switch",
   "block.ccperipherals.computer_slider": "Computer Slider",
+  "item.ccperipherals.remote": "Remote",
+  "item.ccperipherals.remote.linked": "Linked to computer #%s",
+  "item.ccperipherals.remote.unlinked": "Not linked to a computer",
+  "item.ccperipherals.remote.hint": "Sneak + right-click a computer to link it",
+  "gui.ccperipherals.remote.computer": "Computer #%s",
+  "gui.ccperipherals.remote.hint": "These keys on your keyboard work too",
   "item.ccperipherals.tablet": "Tablet",
   "item.ccperipherals.tablet.upgraded": "%s Tablet"
 }

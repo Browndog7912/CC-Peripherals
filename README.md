@@ -1,6 +1,6 @@
 # CC Peripherals (Fabric 1.20.4)
 
-Adds nine peripheral blocks for CC: Tweaked, a tablet computer, pocket computer upgrades for two of the peripherals, and a creative tab ("CC Peripherals") holding them.
+Adds peripheral blocks for CC: Tweaked, a tablet computer, pocket computer upgrades for two of the peripherals, and a creative tab ("CC Peripherals") holding them.
 
 Requires: Minecraft 1.20.4, Fabric Loader 0.15+, Fabric API, CC: Tweaked 1.110.2 (1.20.4 Fabric).
 
@@ -115,6 +115,46 @@ while true do
 end
 ```
 
+## Computer Switch  (peripheral type `switch`)
+An on/off switch that stays where you leave it. Right-click to flip it. Methods: `isOn()`, `setOn(bool)`,
+`toggle()` (returns the new state). It does not give out redstone by itself.
+
+Event: `switch_toggle` with (name, on, username, uuid), when a player flips it (not when a computer does).
+
+```lua
+local lamp = peripheral.find("light")
+while true do
+  local _, _, on = os.pullEvent("switch_toggle")
+  lamp.setLit(on)
+end
+```
+
+## Computer Slider  (peripheral type `slider`)
+Right-click it to open a screen with a slider, plus - and + buttons for single steps. It holds a whole number,
+from 0 to 100 until a computer changes the range.
+
+| Method | Description |
+|---|---|
+| `getValue()` / `setValue(n)` | The current number. Numbers outside the range are moved to the nearest end. |
+| `getMin()` / `getMax()` | The ends of the range. |
+| `setMin(n)` / `setMax(n)` | Change one end. The minimum must stay below the maximum. |
+| `setRange(min, max)` | Change both at once. |
+
+Limits can be from -1000000 to 1000000. The value moves if a new range leaves it outside.
+
+Event: `slider_change` with (name, value, username, uuid), when a player moves it. Dragging sends many of these.
+
+```lua
+local slider = peripheral.find("slider")
+local lamp = peripheral.find("light")
+slider.setRange(0, 15)
+while true do
+  local _, _, value = os.pullEvent("slider_change")
+  lamp.setBrightness(value)
+  lamp.setLit(value > 0)
+end
+```
+
 ## Redstone Port  (peripheral type `redstone_port`)
 Sends and receives redstone on all six sides of the block, independently. Sides are absolute directions:
 `top`, `bottom`, `north`, `south`, `east`, `west` (`up` and `down` also work).
@@ -161,6 +201,34 @@ Craft it from 5 gold ingots, a golden apple and 3 glass panes:
 
 The screen size is set by `SCREEN_WIDTH` and `SCREEN_HEIGHT` in `tablet/TabletItem.java`.
 
+## Remote
+Controls a computer, turtle or command computer from a distance, as if you were typing on it.
+
+1. **Sneak and right-click** a computer with the remote to link it. The tooltip shows which computer it is linked to.
+2. **Right-click in the air** to open the remote.
+3. Press the buttons on screen (hold them down, or click Ctrl once to keep it held), or use the same keys on your
+   keyboard: Enter, Space, the four arrow keys, Backspace and Control. No other keys are sent.
+
+The computer gets normal `key` and `key_up` events (with the key held flag, so repeats work), so existing programs
+and the shell just work. In `edit`, for example, Control opens the menu and the arrows and Enter pick from it.
+```lua
+while true do
+  local _, key = os.pullEvent("key")
+  print("Remote pressed", keys.getName(key))
+end
+```
+There is no range limit, but the computer must be loaded and turned on. Re-link the remote any time by sneaking and
+right-clicking another computer. Only a player holding the linked remote can send keys.
+The remote's 3D model is `models/item/remote.json`; the `display` section sets how it sits in your hand.
+
+Craft it from stone, an ender pearl, redstone and an iron ingot:
+
+| | | |
+|---|---|---|
+| | | iron ingot |
+| stone | ender pearl | stone |
+| stone | redstone | stone |
+
 ## Pocket computers
 Craft a pocket computer together with a **Chat Box** or **Weather Sensor** item (pocket computer or tablet in the grid with
 the block directly above it, same as the wireless modem). The peripheral is then on the "back" side:
@@ -186,4 +254,4 @@ end
 1. Run `gradle wrapper --gradle-version 8.7` once (or copy a wrapper from the Fabric example mod), JDK 17.
 2. `./gradlew build` -> `build/libs/cc-peripherals-1.0.0.jar`; `./gradlew runClient` to test.
 
-Recipes (stone ring + redstone below + centre item): Chat Box = note block; Weather Sensor = lightning rod; Environment Sensor = compass; Player Sensor = observer; NFC Reader = comparator; NFC Scanner = tripwire hook; Computer Light = redstone lamp; Computer Button = stone button; Redstone Port = repeater.
+Recipes (stone ring + redstone below + centre item): Chat Box = note block; Weather Sensor = lightning rod; Environment Sensor = compass; Player Sensor = observer; NFC Reader = comparator; NFC Scanner = tripwire hook; Computer Light = redstone lamp; Computer Button = stone button; Redstone Port = repeater; Computer Switch = lever; Computer Slider = rail.
