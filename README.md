@@ -155,6 +155,34 @@ while true do
 end
 ```
 
+## Joystick  (peripheral type `joystick`)
+Right-click it to open a screen with a round pad. Drag the red knob to move the stick; let go and it springs back to
+the centre. The arrow keys or WASD push it too, and the **Fire** button (or Space) is the joystick's button. The stick on
+the block leans to match. The side with the orange button is the front: **forward** is away from that side, and
+**right** is the player's right as they face the block.
+
+| Method | Description |
+|---|---|
+| `getX()` | -1 (left) to 1 (right). |
+| `getY()` | -1 (back) to 1 (forward). |
+| `getPosition()` | A table `{x = ..., y = ...}`. |
+| `getMagnitude()` | How far the stick is pushed, 0 to 1. |
+| `getAngle()` | Degrees clockwise from forward: 0 forward, 90 right, 180 back, 270 left. |
+| `isCentered()` | true when the stick is upright. |
+| `isButtonDown()` | true while the button is held. |
+
+Events: `joystick_move` with (name, x, y, username, uuid) and `joystick_button` with (name, down, username, uuid).
+`username` and `uuid` are nil when the stick springs back by itself, which happens if a player stops holding it
+(walks away, logs out) for about 1.5 seconds. Dragging sends many `joystick_move` events.
+
+```lua
+local stick = peripheral.find("joystick")
+while true do
+  local _, _, x, y = os.pullEvent("joystick_move")
+  print(("x=%.2f y=%.2f"):format(x, y))
+end
+```
+
 ## Redstone Port  (peripheral type `redstone_port`)
 Sends and receives redstone on all six sides of the block, independently. Sides are absolute directions:
 `top`, `bottom`, `north`, `south`, `east`, `west` (`up` and `down` also work).
@@ -217,8 +245,14 @@ while true do
   print("Remote pressed", keys.getName(key))
 end
 ```
+**Without the screen:** sneak and right-click the remote (in the air), or right-click with the remote in your **off
+hand**, to send keys with no screen open. A reminder shows in the top left corner. The same keys on your keyboard now go
+to the computer whenever you are playing (not in a menu or in chat), until you **right-click again**. It also stops if you
+stop holding the remote, since only a held remote works. Note that Space still makes you jump and Control still sprints,
+because the game sees those keys too.
+
 There is no range limit, but the computer must be loaded and turned on. Re-link the remote any time by sneaking and
-right-clicking another computer. Only a player holding the linked remote can send keys.
+right-clicking a computer. Only a player holding the linked remote can send keys.
 The remote's 3D model is `models/item/remote.json`; the `display` section sets how it sits in your hand.
 
 Craft it from stone, an ender pearl, redstone and an iron ingot:
@@ -254,4 +288,4 @@ end
 1. Run `gradle wrapper --gradle-version 8.7` once (or copy a wrapper from the Fabric example mod), JDK 17.
 2. `./gradlew build` -> `build/libs/cc-peripherals-1.0.0.jar`; `./gradlew runClient` to test.
 
-Recipes (stone ring + redstone below + centre item): Chat Box = note block; Weather Sensor = lightning rod; Environment Sensor = compass; Player Sensor = observer; NFC Reader = comparator; NFC Scanner = tripwire hook; Computer Light = redstone lamp; Computer Button = stone button; Redstone Port = repeater; Computer Switch = lever; Computer Slider = rail.
+Recipes (stone ring + redstone below + centre item): Chat Box = note block; Weather Sensor = lightning rod; Environment Sensor = compass; Player Sensor = observer; NFC Reader = comparator; NFC Scanner = tripwire hook; Computer Light = redstone lamp; Computer Button = stone button; Redstone Port = repeater; Computer Switch = lever; Computer Slider = rail; Joystick = stick.

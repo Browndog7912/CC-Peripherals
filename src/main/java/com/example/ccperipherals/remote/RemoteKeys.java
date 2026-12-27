@@ -16,6 +16,9 @@ public final class RemoteKeys {
     public static final int LEFT_CONTROL = 341;
     public static final int RIGHT_CONTROL = 345;
 
+    /** Every key the remote sends. */
+    public static final int[] ALL = {SPACE, ENTER, BACKSPACE, RIGHT, LEFT, DOWN, UP, LEFT_CONTROL, RIGHT_CONTROL};
+
     private RemoteKeys() {
     }
 

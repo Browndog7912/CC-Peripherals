@@ -18,20 +18,24 @@ import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
-import java.util.function.IntConsumer;
 
 /**
  * A remote control for a CC: Tweaked computer, turtle or command computer.
  *
  * <p>Sneak and right-click a computer to link the remote to it. Right-click in the air to open the remote, then
- * press Enter, Space, the arrow keys, Backspace or Control (on the keyboard or on screen). The computer gets
+ * press Enter, Space, the arrow keys, Backspace or Control (on the keyboard or on screen). Sneak and right-click, or
+ * right-click with the remote in the off hand, to send keys without the screen until the next right-click. The computer gets
  * ordinary {@code key} and {@code key_up} events, so programs can't tell the difference from a real keyboard.
  */
 public class RemoteItem extends Item {
     private static final String NBT_COMPUTER = "Computer";
 
-    /** Opens the remote screen with the linked computer's id. Set by the client at startup. */
-    public static IntConsumer screenOpener = id -> {
+    /** What the client does when the remote is used. Set by the client at startup. */
+    public interface ClientHandler {
+        void onUse(PlayerEntity user, Hand hand, int computerId);
+    }
+
+    public static ClientHandler clientHandler = (user, hand, computerId) -> {
     };
 
     public RemoteItem() {
@@ -77,7 +81,7 @@ public class RemoteItem extends Item {
         ItemStack stack = user.getStackInHand(hand);
         int id = getComputerId(stack);
         if (world.isClient) {
-            if (id >= 0 && !user.isSpectator()) screenOpener.accept(id);
+            if (id >= 0 && !user.isSpectator()) clientHandler.onUse(user, hand, id);
         } else if (id < 0) {
             user.sendMessage(Text.translatable("item.ccperipherals.remote.unlinked"), true);
         }
