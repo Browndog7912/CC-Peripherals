@@ -1,0 +1,139 @@
+{
+  "variants": {
+    "facing=north,tilt_x=0,tilt_z=0": {
+      "model": "ccperipherals:block/joystick_0_0"
+    },
+    "facing=north,tilt_x=0,tilt_z=1": {
+      "model": "ccperipherals:block/joystick_0_1"
+    },
+    "facing=north,tilt_x=0,tilt_z=2": {
+      "model": "ccperipherals:block/joystick_0_2"
+    },
+    "facing=north,tilt_x=1,tilt_z=0": {
+      "model": "ccperipherals:block/joystick_1_0"
+    },
+    "facing=north,tilt_x=1,tilt_z=1": {
+      "model": "ccperipherals:block/joystick_1_1"
+    },
+    "facing=north,tilt_x=1,tilt_z=2": {
+      "model": "ccperipherals:block/joystick_1_2"
+    },
+    "facing=north,tilt_x=2,tilt_z=0": {
+      "model": "ccperipherals:block/joystick_2_0"
+    },
+    "facing=north,tilt_x=2,tilt_z=1": {
+      "model": "ccperipherals:block/joystick_2_1"
+    },
+    "facing=north,tilt_x=2,tilt_z=2": {
+      "model": "ccperipherals:block/joystick_2_2"
+    },
+    "facing=east,tilt_x=0,tilt_z=0": {
+      "model": "ccperipherals:block/joystick_0_0",
+      "y": 90
+    },
+    "facing=east,tilt_x=0,tilt_z=1": {
+      "model": "ccperipherals:block/joystick_0_1",
+      "y": 90
+    },
+    "facing=east,tilt_x=0,tilt_z=2": {
+      "model": "ccperipherals:block/joystick_0_2",
+      "y": 90
+    },
+    "facing=east,tilt_x=1,tilt_z=0": {
+      "model": "ccperipherals:block/joystick_1_0",
+      "y": 90
+    },
+    "facing=east,tilt_x=1,tilt_z=1": {
+      "model": "ccperipherals:block/joystick_1_1",
+      "y": 90
+    },
+    "facing=east,tilt_x=1,tilt_z=2": {
+      "model": "ccperipherals:block/joystick_1_2",
+      "y": 90
+    },
+    "facing=east,tilt_x=2,tilt_z=0": {
+      "model": "ccperipherals:block/joystick_2_0",
+      "y": 90
+    },
+    "facing=east,tilt_x=2,tilt_z=1": {
+      "model": "ccperipherals:block/joystick_2_1",
+      "y": 90
+    },
+    "facing=east,tilt_x=2,tilt_z=2": {
+      "model": "ccperipherals:block/joystick_2_2",
+      "y": 90
+    },
+    "facing=south,tilt_x=0,tilt_z=0": {
+      "model": "ccperipherals:block/joystick_0_0",
+      "y": 180
+    },
+    "facing=south,tilt_x=0,tilt_z=1": {
+      "model": "ccperipherals:block/joystick_0_1",
+      "y": 180
+    },
+    "facing=south,tilt_x=0,tilt_z=2": {
+      "model": "ccperipherals:block/joystick_0_2",
+      "y": 180
+    },
+    "facing=south,tilt_x=1,tilt_z=0": {
+      "model": "ccperipherals:block/joystick_1_0",
+      "y": 180
+    },
+    "facing=south,tilt_x=1,tilt_z=1": {
+      "model": "ccperipherals:block/joystick_1_1",
+      "y": 180
+    },
+    "facing=south,tilt_x=1,tilt_z=2": {
+      "model": "ccperipherals:block/joystick_1_2",
+      "y": 180
+    },
+    "facing=south,tilt_x=2,tilt_z=0": {
+      "model": "ccperipherals:block/joystick_2_0",
+      "y": 180
+    },
+    "facing=south,tilt_x=2,tilt_z=1": {
+      "model": "ccperipherals:block/joystick_2_1",
+      "y": 180
+    },
+    "facing=south,tilt_x=2,tilt_z=2": {
+      "model": "ccperipherals:block/joystick_2_2",
+      "y": 180
+    },
+    "facing=west,tilt_x=0,tilt_z=0": {
+      "model": "ccperipherals:block/joystick_0_0",
+      "y": 270
+    },
+    "facing=west,tilt_x=0,tilt_z=1": {
+      "model": "ccperipherals:block/joystick_0_1",
+      "y": 270
+    },
+    "facing=west,tilt_x=0,tilt_z=2": {
+      "model": "ccperipherals:block/joystick_0_2",
+      "y": 270
+    },
+    "facing=west,tilt_x=1,tilt_z=0": {
+      "model": "ccperipherals:block/joystick_1_0",
+      "y": 270
+    },
+    "facing=west,tilt_x=1,tilt_z=1": {
+      "model": "ccperipherals:block/joystick_1_1",
+      "y": 270
+    },
+    "facing=west,tilt_x=1,tilt_z=2": {
+      "model": "ccperipherals:block/joystick_1_2",
+      "y": 270
+    },
+    "facing=west,tilt_x=2,tilt_z=0": {
+      "model": "ccperipherals:block/joystick_2_0",
+      "y": 270
+    },
+    "facing=west,tilt_x=2,tilt_z=1": {
+      "model": "ccperipherals:block/joystick_2_1",
+      "y": 270
+    },
+    "facing=west,tilt_x=2,tilt_z=2": {
+      "model": "ccperipherals:block/joystick_2_2",
+      "y": 270
+    }
+  }
+}

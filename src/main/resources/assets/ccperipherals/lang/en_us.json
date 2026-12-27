@@ -30,6 +30,9 @@
   "item.ccperipherals.remote.hint": "Sneak + right-click a computer to link it",
   "gui.ccperipherals.remote.computer": "Computer #%s",
   "gui.ccperipherals.remote.hint": "These keys on your keyboard work too",
+  "block.ccperipherals.joystick": "Joystick",
+  "gui.ccperipherals.joystick.fire": "Fire",
+  "gui.ccperipherals.joystick.hint": "Arrow keys or WASD push the stick, Space fires",
   "item.ccperipherals.tablet": "Tablet",
   "item.ccperipherals.tablet.upgraded": "%s Tablet"
 }

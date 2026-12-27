@@ -14,6 +14,8 @@ import com.example.ccperipherals.block.ComputerSliderBlock;
 import com.example.ccperipherals.block.ComputerSliderBlockEntity;
 import com.example.ccperipherals.block.ComputerSwitchBlock;
 import com.example.ccperipherals.block.ComputerSwitchBlockEntity;
+import com.example.ccperipherals.block.JoystickBlock;
+import com.example.ccperipherals.block.JoystickBlockEntity;
 import com.example.ccperipherals.block.NfcReaderBlock;
 import com.example.ccperipherals.block.NfcReaderBlockEntity;
 import com.example.ccperipherals.block.NfcScannerBlock;
@@ -28,6 +30,7 @@ import com.example.ccperipherals.block.WeatherSensorBlock;
 import com.example.ccperipherals.block.WeatherSensorBlockEntity;
 import com.example.ccperipherals.nfc.NfcCardItem;
 import com.example.ccperipherals.nfc.NfcColor;
+import com.example.ccperipherals.network.JoystickNetworking;
 import com.example.ccperipherals.network.RemoteNetworking;
 import com.example.ccperipherals.network.SliderNetworking;
 import com.example.ccperipherals.peripheral.ChatBoxPeripheral;
@@ -77,6 +80,7 @@ public class CCPeripherals implements ModInitializer {
     public static final Block REDSTONE_PORT = new RedstonePortBlock();
     public static final Block COMPUTER_SWITCH = new ComputerSwitchBlock();
     public static final Block COMPUTER_SLIDER = new ComputerSliderBlock();
+    public static final Block JOYSTICK = new JoystickBlock();
     public static final Block AIR_CONDITIONER = new AirConditionerBlock();
     public static final Block THERMOSTAT = new ThermostatBlock();
 
@@ -118,6 +122,7 @@ public class CCPeripherals implements ModInitializer {
     public static BlockEntityType<RedstonePortBlockEntity> REDSTONE_PORT_ENTITY;
     public static BlockEntityType<ComputerSwitchBlockEntity> COMPUTER_SWITCH_ENTITY;
     public static BlockEntityType<ComputerSliderBlockEntity> COMPUTER_SLIDER_ENTITY;
+    public static BlockEntityType<JoystickBlockEntity> JOYSTICK_ENTITY;
     public static BlockEntityType<AirConditionerBlockEntity> AIR_CONDITIONER_ENTITY;
     public static BlockEntityType<ThermostatBlockEntity> THERMOSTAT_ENTITY;
 
@@ -135,6 +140,7 @@ public class CCPeripherals implements ModInitializer {
             entries.add(COMPUTER_BUTTON);
             entries.add(COMPUTER_SWITCH);
             entries.add(COMPUTER_SLIDER);
+            entries.add(JOYSTICK);
             entries.add(REDSTONE_PORT);
             entries.add(AIR_CONDITIONER);
             entries.add(THERMOSTAT);
@@ -164,6 +170,7 @@ public class CCPeripherals implements ModInitializer {
         registerBlock("redstone_port", REDSTONE_PORT);
         registerBlock("computer_switch", COMPUTER_SWITCH);
         registerBlock("computer_slider", COMPUTER_SLIDER);
+        registerBlock("joystick", JOYSTICK);
         registerBlock("air_conditioner", AIR_CONDITIONER);
         registerBlock("thermostat", THERMOSTAT);
         Registry.register(Registries.SOUND_EVENT, AIR_CONDITIONER_FAN.getId(), AIR_CONDITIONER_FAN);
@@ -202,6 +209,9 @@ public class CCPeripherals implements ModInitializer {
         COMPUTER_SLIDER_ENTITY = Registry.register(Registries.BLOCK_ENTITY_TYPE, id("computer_slider"),
             FabricBlockEntityTypeBuilder.create(ComputerSliderBlockEntity::new, COMPUTER_SLIDER).build());
 
+        JOYSTICK_ENTITY = Registry.register(Registries.BLOCK_ENTITY_TYPE, id("joystick"),
+            FabricBlockEntityTypeBuilder.create(JoystickBlockEntity::new, JOYSTICK).build());
+
         // Creative tab
         Registry.register(Registries.ITEM_GROUP, id("main"), CREATIVE_TAB);
 
@@ -220,7 +230,9 @@ public class CCPeripherals implements ModInitializer {
 
         PeripheralLookup.get().registerForBlockEntity((be, side) -> be.getPeripheral(), COMPUTER_SWITCH_ENTITY);
         PeripheralLookup.get().registerForBlockEntity((be, side) -> be.getPeripheral(), COMPUTER_SLIDER_ENTITY);
+        PeripheralLookup.get().registerForBlockEntity((be, side) -> be.getPeripheral(), JOYSTICK_ENTITY);
         SliderNetworking.register();
+        JoystickNetworking.register();
         RemoteNetworking.register();
 
         // Player Sensor join/leave events go to every sensor that has a computer attached.

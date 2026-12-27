@@ -14,6 +14,7 @@
     "ccperipherals:air_conditioner",
     "ccperipherals:thermostat",
     "ccperipherals:computer_switch",
-    "ccperipherals:computer_slider"
+    "ccperipherals:computer_slider",
+    "ccperipherals:joystick"
   ]
 }
