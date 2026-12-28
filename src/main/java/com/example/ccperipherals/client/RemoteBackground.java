@@ -28,6 +28,8 @@ final class RemoteBackground {
 
     private static boolean active;
     private static int computerId;
+    /** The hotbar slot the remote was in. Number keys are for the computer, so they must not move the selection. */
+    private static int slot;
     /** Keys currently down, and for how many ticks. */
     private static final Map<Integer, Integer> held = new HashMap<>();
 
@@ -42,6 +44,7 @@ final class RemoteBackground {
         } else if (user.isSneaking() || hand == Hand.OFF_HAND) {
             active = true;
             computerId = id;
+            slot = user.getInventory().selectedSlot;
             user.sendMessage(Text.translatable("item.ccperipherals.remote.background_on", id), true);
         } else {
             MinecraftClient.getInstance().setScreen(new RemoteScreen(id));
@@ -50,7 +53,19 @@ final class RemoteBackground {
 
     static void tick(MinecraftClient client) {
         if (!active) return;
-        if (client.player == null || RemoteItem.heldComputerId(client.player) != computerId) {
+        if (client.player == null) {
+            stop();
+            return;
+        }
+        // The game has already moved the selection if a number key was pressed this tick: put it back, so the
+        // player is still holding the remote. Changing slots any other way (scrolling) is still allowed.
+        long handle = client.getWindow().getHandle();
+        if (client.currentScreen == null && anyDigitDown(handle)) {
+            client.player.getInventory().selectedSlot = slot;
+        } else {
+            slot = client.player.getInventory().selectedSlot;
+        }
+        if (RemoteItem.heldComputerId(client.player) != computerId) {
             stop();
             return;
         }
@@ -59,7 +74,7 @@ final class RemoteBackground {
             releaseAll();
             return;
         }
-        long window = client.getWindow().getHandle();
+        long window = handle;
         for (int key : RemoteKeys.ALL) {
             Integer ticks = held.get(key);
             if (InputUtil.isKeyPressed(window, key)) {
@@ -75,6 +90,13 @@ final class RemoteBackground {
                 send(key, false, false);
             }
         }
+    }
+
+    private static boolean anyDigitDown(long window) {
+        for (int i = 0; i < 10; i++) {
+            if (InputUtil.isKeyPressed(window, RemoteKeys.ZERO + i)) return true;
+        }
+        return false;
     }
 
     private static void stop() {

@@ -18,11 +18,11 @@ import java.util.Set;
 
 /**
  * The remote's screen. Click and hold the buttons, or use the matching keys on your keyboard. Control on the
- * screen stays down until you click it again, so you can hold it while pressing other buttons.
+ * screen (and Shift) stays down until you click it again, so you can hold it while pressing other buttons.
  */
 public class RemoteScreen extends Screen {
     private static final int PANEL_WIDTH = 180;
-    private static final int PANEL_HEIGHT = 168;
+    private static final int PANEL_HEIGHT = 216;
 
     private final int computerId;
     /** Keys currently down on the computer. */
@@ -52,7 +52,13 @@ public class RemoteScreen extends Screen {
         addDrawableChild(new KeyButton(rx, y, 56, 24, "Enter", RemoteKeys.ENTER, false));
         addDrawableChild(new KeyButton(rx, y + 26, 56, 24, "Backspace", RemoteKeys.BACKSPACE, false));
         addDrawableChild(new KeyButton(rx, y + 52, 56, 24, "Ctrl", RemoteKeys.LEFT_CONTROL, true));
-        addDrawableChild(new KeyButton(x, y + 84, 152, 22, "Space", RemoteKeys.SPACE, false));
+        addDrawableChild(new KeyButton(x, y + 82, 74, 20, "Tab", RemoteKeys.TAB, false));
+        addDrawableChild(new KeyButton(x + 78, y + 82, 74, 20, "Shift", RemoteKeys.LEFT_SHIFT, true));
+        addDrawableChild(new KeyButton(x, y + 106, 152, 20, "Space", RemoteKeys.SPACE, false));
+        for (int i = 1; i <= 10; i++) { // 1 to 9, then 0, like the keyboard
+            int digit = i % 10;
+            addDrawableChild(new KeyButton(x + (i - 1) * 15, y + 130, 14, 20, Integer.toString(digit), RemoteKeys.ZERO + digit, false));
+        }
     }
 
     private void press(int key, boolean repeat) {

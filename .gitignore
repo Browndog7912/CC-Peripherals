@@ -3,3 +3,6 @@ build/
 run/
 .idea/
 *.iml
+src/main/.DS_Store
+src/.DS_Store
+.DS_Store
