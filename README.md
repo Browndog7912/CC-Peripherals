@@ -183,6 +183,55 @@ while true do
 end
 ```
 
+## Cassette Tape Drive and Cassette Tapes  (peripheral type `tape_drive`)
+A tape stores up to **32768 bytes** and is read and written like a real tape: in order, with a head that moves along it.
+Craft a tape from 2 iron ingots, paper, 2 iron nuggets and redstone (iron, paper, iron on top; nugget, redstone,
+nugget below). Right-click the drive with a tape to insert it, and right-click it with an empty hand to take the tape
+back out. Breaking the drive gives the tape back.
+
+The head stays where you leave it, even if the tape is taken out and put back. Reading and writing happen at the head
+and move it along. Writing in the middle records over what was there; writing at the end makes the recording longer.
+Data is binary: strings can hold any bytes.
+
+| Method | Description |
+|---|---|
+| `hasTape()` | true if a tape is in the drive. |
+| `getLength()` | Bytes recorded (nil if no tape). |
+| `getPosition()` | Where the head is, from 0 up to `getLength()` (nil if no tape). |
+| `getCapacity()` | 32768. |
+| `rewind()` | Head to the start. |
+| `seek(n)` | Move the head by `n` bytes (negative goes back), stopping at either end. Returns the new position. |
+| `seekEnd()` | Head to the end of the recording, ready to add more. Returns the position. |
+| `read(n)` | Up to `n` bytes from the head. nil at the end of the tape. |
+| `readLine()` | Up to the next newline, which is not included. nil at the end. |
+| `readAll()` | Everything from the head to the end ("" if already there). |
+| `write(data)` | Records `data` at the head, or false and a reason if it won't fit. |
+| `truncate()` | Erases everything after the head. |
+| `erase()` | Erases the whole tape and rewinds it. |
+| `getLabel()` / `setLabel(text)` | The tape's name (up to 32 characters; `setLabel(nil)` removes it). Anvils name tapes too. |
+| `getId()` | The tape's unique id. |
+| `isWriteProtected()` | true if write protection is on. |
+| `eject()` | Pops the tape out above the drive. |
+
+With no tape, methods that need one return nil (or false) and a reason such as "No tape in drive".
+
+**Write protection:** sneak and right-click a tape to switch it on or off. A protected tape can't be written to,
+truncated, erased or relabelled by a computer. Only players can change the protection.
+
+Events: `tape_inserted` and `tape_removed`, each with (name, id).
+
+```lua
+local drive = peripheral.find("tape_drive")
+drive.rewind()
+drive.write("line one\nline two\n")
+drive.rewind()
+while true do
+  local line = drive.readLine()
+  if not line then break end
+  print(line)
+end
+```
+
 ## Redstone Port  (peripheral type `redstone_port`)
 Sends and receives redstone on all six sides of the block, independently. Sides are absolute directions:
 `top`, `bottom`, `north`, `south`, `east`, `west` (`up` and `down` also work).
@@ -288,4 +337,4 @@ end
 1. Run `gradle wrapper --gradle-version 8.7` once (or copy a wrapper from the Fabric example mod), JDK 17.
 2. `./gradlew build` -> `build/libs/cc-peripherals-1.0.0.jar`; `./gradlew runClient` to test.
 
-Recipes (stone ring + redstone below + centre item): Chat Box = note block; Weather Sensor = lightning rod; Environment Sensor = compass; Player Sensor = observer; NFC Reader = comparator; NFC Scanner = tripwire hook; Computer Light = redstone lamp; Computer Button = stone button; Redstone Port = repeater; Computer Switch = lever; Computer Slider = rail; Joystick = stick.
+Recipes (stone ring + redstone below + centre item): Chat Box = note block; Weather Sensor = lightning rod; Environment Sensor = compass; Player Sensor = observer; NFC Reader = comparator; NFC Scanner = tripwire hook; Computer Light = redstone lamp; Computer Button = stone button; Redstone Port = repeater; Computer Switch = lever; Computer Slider = rail; Joystick = stick; Cassette Tape Drive = dropper.
