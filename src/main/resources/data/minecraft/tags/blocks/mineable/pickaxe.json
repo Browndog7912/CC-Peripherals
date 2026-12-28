@@ -15,6 +15,7 @@
     "ccperipherals:thermostat",
     "ccperipherals:computer_switch",
     "ccperipherals:computer_slider",
-    "ccperipherals:joystick"
+    "ccperipherals:joystick",
+    "ccperipherals:cassette_drive"
   ]
 }

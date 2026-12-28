@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "has_tape=false": {
+      "model": "ccperipherals:block/cassette_drive"
+    },
+    "has_tape=true": {
+      "model": "ccperipherals:block/cassette_drive_loaded"
+    }
+  }
+}

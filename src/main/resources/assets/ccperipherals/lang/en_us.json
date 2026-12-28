@@ -36,6 +36,13 @@
   "block.ccperipherals.joystick": "Joystick",
   "gui.ccperipherals.joystick.fire": "Fire",
   "gui.ccperipherals.joystick.hint": "Arrow keys or WASD push the stick, Space fires",
+  "block.ccperipherals.cassette_drive": "Cassette Tape Drive",
+  "item.ccperipherals.cassette_tape": "Cassette Tape",
+  "item.ccperipherals.cassette_tape.blank": "Blank",
+  "item.ccperipherals.cassette_tape.used": "%s / %s bytes recorded",
+  "item.ccperipherals.cassette_tape.protected": "Write protected",
+  "item.ccperipherals.cassette_tape.protected_on": "Write protection on",
+  "item.ccperipherals.cassette_tape.protected_off": "Write protection off",
   "item.ccperipherals.tablet": "Tablet",
   "item.ccperipherals.tablet.upgraded": "%s Tablet"
 }

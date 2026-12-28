@@ -2,6 +2,8 @@ package com.example.ccperipherals;
 
 import com.example.ccperipherals.block.AirConditionerBlock;
 import com.example.ccperipherals.block.AirConditionerBlockEntity;
+import com.example.ccperipherals.block.CassetteDriveBlock;
+import com.example.ccperipherals.block.CassetteDriveBlockEntity;
 import com.example.ccperipherals.block.ChatBoxBlock;
 import com.example.ccperipherals.block.ChatBoxBlockEntity;
 import com.example.ccperipherals.block.EnvironmentSensorBlock;
@@ -40,6 +42,7 @@ import com.example.ccperipherals.peripheral.WeatherSensorPeripheral;
 import com.example.ccperipherals.pocket.PeripheralPocketUpgrade;
 import com.example.ccperipherals.remote.RemoteItem;
 import com.example.ccperipherals.tablet.TabletItem;
+import com.example.ccperipherals.tape.CassetteTapeItem;
 import dan200.computercraft.api.peripheral.PeripheralLookup;
 import dan200.computercraft.api.pocket.IPocketUpgrade;
 import dan200.computercraft.api.upgrades.UpgradeSerialiser;
@@ -81,6 +84,7 @@ public class CCPeripherals implements ModInitializer {
     public static final Block COMPUTER_SWITCH = new ComputerSwitchBlock();
     public static final Block COMPUTER_SLIDER = new ComputerSliderBlock();
     public static final Block JOYSTICK = new JoystickBlock();
+    public static final Block CASSETTE_DRIVE = new CassetteDriveBlock();
     public static final Block AIR_CONDITIONER = new AirConditionerBlock();
     public static final Block THERMOSTAT = new ThermostatBlock();
 
@@ -92,6 +96,9 @@ public class CCPeripherals implements ModInitializer {
     static {
         for (NfcColor color : NfcColor.values()) NFC_CARDS.put(color, new NfcCardItem(color));
     }
+
+    /** A tape that holds data for a Cassette Tape Drive. */
+    public static final Item CASSETTE_TAPE = new CassetteTapeItem();
 
     /** Sends key presses to a linked computer. */
     public static final Item REMOTE = new RemoteItem();
@@ -123,6 +130,7 @@ public class CCPeripherals implements ModInitializer {
     public static BlockEntityType<ComputerSwitchBlockEntity> COMPUTER_SWITCH_ENTITY;
     public static BlockEntityType<ComputerSliderBlockEntity> COMPUTER_SLIDER_ENTITY;
     public static BlockEntityType<JoystickBlockEntity> JOYSTICK_ENTITY;
+    public static BlockEntityType<CassetteDriveBlockEntity> CASSETTE_DRIVE_ENTITY;
     public static BlockEntityType<AirConditionerBlockEntity> AIR_CONDITIONER_ENTITY;
     public static BlockEntityType<ThermostatBlockEntity> THERMOSTAT_ENTITY;
 
@@ -141,6 +149,8 @@ public class CCPeripherals implements ModInitializer {
             entries.add(COMPUTER_SWITCH);
             entries.add(COMPUTER_SLIDER);
             entries.add(JOYSTICK);
+            entries.add(CASSETTE_DRIVE);
+            entries.add(CASSETTE_TAPE);
             entries.add(REDSTONE_PORT);
             entries.add(AIR_CONDITIONER);
             entries.add(THERMOSTAT);
@@ -171,6 +181,8 @@ public class CCPeripherals implements ModInitializer {
         registerBlock("computer_switch", COMPUTER_SWITCH);
         registerBlock("computer_slider", COMPUTER_SLIDER);
         registerBlock("joystick", JOYSTICK);
+        registerBlock("cassette_drive", CASSETTE_DRIVE);
+        Registry.register(Registries.ITEM, id("cassette_tape"), CASSETTE_TAPE);
         registerBlock("air_conditioner", AIR_CONDITIONER);
         registerBlock("thermostat", THERMOSTAT);
         Registry.register(Registries.SOUND_EVENT, AIR_CONDITIONER_FAN.getId(), AIR_CONDITIONER_FAN);
@@ -212,6 +224,9 @@ public class CCPeripherals implements ModInitializer {
         JOYSTICK_ENTITY = Registry.register(Registries.BLOCK_ENTITY_TYPE, id("joystick"),
             FabricBlockEntityTypeBuilder.create(JoystickBlockEntity::new, JOYSTICK).build());
 
+        CASSETTE_DRIVE_ENTITY = Registry.register(Registries.BLOCK_ENTITY_TYPE, id("cassette_drive"),
+            FabricBlockEntityTypeBuilder.create(CassetteDriveBlockEntity::new, CASSETTE_DRIVE).build());
+
         // Creative tab
         Registry.register(Registries.ITEM_GROUP, id("main"), CREATIVE_TAB);
 
@@ -231,6 +246,7 @@ public class CCPeripherals implements ModInitializer {
         PeripheralLookup.get().registerForBlockEntity((be, side) -> be.getPeripheral(), COMPUTER_SWITCH_ENTITY);
         PeripheralLookup.get().registerForBlockEntity((be, side) -> be.getPeripheral(), COMPUTER_SLIDER_ENTITY);
         PeripheralLookup.get().registerForBlockEntity((be, side) -> be.getPeripheral(), JOYSTICK_ENTITY);
+        PeripheralLookup.get().registerForBlockEntity((be, side) -> be.getPeripheral(), CASSETTE_DRIVE_ENTITY);
         SliderNetworking.register();
         JoystickNetworking.register();
         RemoteNetworking.register();
