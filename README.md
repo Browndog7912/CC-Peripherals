@@ -186,7 +186,7 @@ end
 ## Cassette Tape Drive and Cassette Tapes  (peripheral type `tape_drive`)
 A tape stores up to **32768 bytes** and is read and written like a real tape: in order, with a head that moves along it.
 Craft a tape from 2 iron ingots, paper, 2 iron nuggets and redstone (iron, paper, iron on top; nugget, redstone,
-nugget below). Right-click the drive with a tape to insert it, and right-click it with an empty hand to take the tape
+nugget below). The slot is on the front of the drive. Right-click the drive with a tape to insert it, and right-click it with an empty hand to take the tape
 back out. Breaking the drive gives the tape back.
 
 The head stays where you leave it, even if the tape is taken out and put back. Reading and writing happen at the head
@@ -284,7 +284,8 @@ Controls a computer, turtle or command computer from a distance, as if you were 
 1. **Sneak and right-click** a computer with the remote to link it. The tooltip shows which computer it is linked to.
 2. **Right-click in the air** to open the remote.
 3. Press the buttons on screen (hold them down, or click Ctrl once to keep it held), or use the same keys on your
-   keyboard: Enter, Space, the four arrow keys, Backspace and Control. No other keys are sent.
+   keyboard: Enter, Space, Tab, the four arrow keys, Backspace, Control, Shift and the number keys (0-9 on the top row and on the
+   number pad). No other keys are sent. Control and Shift on the screen stay down until you click them again.
 
 The computer gets normal `key` and `key_up` events (with the key held flag, so repeats work), so existing programs
 and the shell just work. In `edit`, for example, Control opens the menu and the arrows and Enter pick from it.
@@ -298,7 +299,8 @@ end
 hand**, to send keys with no screen open. A reminder shows in the top left corner. The same keys on your keyboard now go
 to the computer whenever you are playing (not in a menu or in chat), until you **right-click again**. It also stops if you
 stop holding the remote, since only a held remote works. Note that Space still makes you jump and Control still sprints,
-because the game sees those keys too.
+because the game sees those keys too (so do Shift, which sneaks, and Tab, which shows the player list). The
+number keys won't change your hotbar slot while this is on.
 
 There is no range limit, but the computer must be loaded and turned on. Re-link the remote any time by sneaking and
 right-clicking a computer. Only a player holding the linked remote can send keys.
@@ -334,7 +336,10 @@ end
 ```
 
 ## Build
-1. Run `gradle wrapper --gradle-version 8.7` once (or copy a wrapper from the Fabric example mod), JDK 17.
-2. `./gradlew build` -> `build/libs/cc-peripherals-1.0.0.jar`; `./gradlew runClient` to test.
+The project is split into `common` (shared code and resources) and `fabric` (the Fabric entry points).
+
+1. Install JDK 21 and Gradle 8.14, then run `gradle wrapper --gradle-version 8.14.3` once.
+2. `./gradlew build` -> `fabric/build/libs/cc-peripherals-fabric-1.20.4-1.0.0.jar`.
+3. `./gradlew :fabric:runClient` to test.
 
 Recipes (stone ring + redstone below + centre item): Chat Box = note block; Weather Sensor = lightning rod; Environment Sensor = compass; Player Sensor = observer; NFC Reader = comparator; NFC Scanner = tripwire hook; Computer Light = redstone lamp; Computer Button = stone button; Redstone Port = repeater; Computer Switch = lever; Computer Slider = rail; Joystick = stick; Cassette Tape Drive = dropper.
