@@ -1,9 +1,0 @@
-{
-  "parent": "minecraft:block/orientable_with_bottom",
-  "textures": {
-    "front": "ccperipherals:block/nfc_scanner_front_scanned",
-    "side": "ccperipherals:block/nfc_scanner_side",
-    "top": "ccperipherals:block/nfc_scanner_top",
-    "bottom": "ccperipherals:block/nfc_scanner_top"
-  }
-}
