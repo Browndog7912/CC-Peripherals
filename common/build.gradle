@@ -1,0 +1,16 @@
+// Code and resources shared by every loader. Nothing here may use a loader's own API.
+architectury {
+    common("fabric")
+}
+
+// Code that differs between Minecraft versions lives in src/<version>/java.
+sourceSets.main.java.srcDir "src/${rootProject.minecraft_version}/java"
+
+dependencies {
+    // Needed only so that the shared code compiles.
+    modImplementation "net.fabricmc:fabric-loader:${rootProject.loader_version}"
+    modCompileOnly "net.fabricmc.fabric-api:fabric-api:${rootProject.fabric_version}"
+
+    // CC: Tweaked. The full mod, not just its API, because the tablet extends CC's pocket computer classes.
+    modCompileOnly "cc.tweaked:cc-tweaked-${rootProject.minecraft_version}-fabric:${rootProject.cct_version}"
+}

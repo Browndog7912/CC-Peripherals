@@ -1,0 +1,56 @@
+plugins {
+    id 'dev.architectury.loom' version '1.11-SNAPSHOT' apply false
+    id 'architectury-plugin' version '3.4-SNAPSHOT'
+    id 'com.gradleup.shadow' version '8.3.6' apply false
+}
+
+// Load the chosen Minecraft version's settings so every project can read them.
+def versionFile = file("versions/${mc}.properties")
+if (!versionFile.exists()) throw new GradleException("Unknown Minecraft version '${mc}': there is no ${versionFile}")
+def versionProperties = new Properties()
+versionFile.withInputStream { versionProperties.load(it) }
+versionProperties.each { key, value -> ext.set(key, value) }
+
+architectury {
+    minecraft = rootProject.minecraft_version
+}
+
+subprojects {
+    apply plugin: 'dev.architectury.loom'
+    apply plugin: 'architectury-plugin'
+
+    version = rootProject.mod_version
+    group = rootProject.maven_group
+
+    base {
+        // e.g. cc-peripherals-fabric-1.20.4
+        archivesName = "${rootProject.archives_base_name}-${project.name}-${rootProject.minecraft_version}"
+    }
+
+    repositories {
+        maven {
+            url = "https://maven.squiddev.cc"
+            content { includeGroup("cc.tweaked") }
+        }
+    }
+
+    loom {
+        silentMojangMappingsLicense()
+    }
+
+    dependencies {
+        minecraft "com.mojang:minecraft:${rootProject.minecraft_version}"
+        mappings "net.fabricmc:yarn:${rootProject.yarn_mappings}:v2"
+    }
+
+    java {
+        withSourcesJar()
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.release = 17
+        options.encoding = "UTF-8"
+    }
+}

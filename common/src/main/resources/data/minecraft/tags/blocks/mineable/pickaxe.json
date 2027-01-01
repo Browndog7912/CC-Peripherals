@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "ccperipherals:chat_box",
+    "ccperipherals:weather_sensor",
+    "ccperipherals:environment_sensor",
+    "ccperipherals:player_sensor",
+    "ccperipherals:computer_casing",
+    "ccperipherals:computer_metal",
+    "ccperipherals:nfc_reader",
+    "ccperipherals:computer_button",
+    "ccperipherals:nfc_scanner",
+    "ccperipherals:redstone_port",
+    "ccperipherals:air_conditioner",
+    "ccperipherals:thermostat",
+    "ccperipherals:computer_switch",
+    "ccperipherals:computer_slider",
+    "ccperipherals:joystick",
+    "ccperipherals:cassette_drive"
+  ]
+}
